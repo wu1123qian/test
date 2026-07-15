@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>谦谦 · 全栈工程师简历</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fff7e8;
+      --yellow: #ffe566;
+      --pink: #ff6b9d;
+      --cyan: #5ce1e6;
+      --lime: #b8f24a;
+      --orange: #ff8a3d;
+      --border: 3px solid var(--ink);
+      --shadow: 6px 6px 0 var(--ink);
+      --shadow-sm: 3px 3px 0 var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "IBM Plex Sans", sans-serif;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    /* 通用 neobrutalism 卡片块 */
+    .block {
+      border: var(--border);
+      box-shadow: var(--shadow);
+      background: #fff;
+      padding: 22px;
+      position: relative;
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      display: inline-block;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 6px 12px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    a:hover {
+      background: var(--cyan);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--cyan);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: end;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--pink);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      font-size: clamp(3rem, 9vw, 5.2rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      max-width: 36ch;
+      font-weight: 600;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .stat {
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    .stat span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      background: var(--lime);
+      padding: 10px 16px;
+      font-weight: 700;
+      font-family: "Space Grotesk", sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      border-bottom: var(--border);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+      background: var(--lime);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-alt {
+      background: #fff;
+    }
+
+    /* 两栏布局 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .about {
+      background: var(--yellow);
+    }
+
+    .contact {
+      background: var(--pink);
+    }
+
+    .contact ul,
+    .skills ul,
+    .edu ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .contact li,
+    .edu li {
+      font-weight: 600;
+    }
+
+    /* Skills */
+    .skills {
+      background: #fff;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: var(--paper);
+    }
+
+    .tag.frontend { background: var(--cyan); }
+    .tag.backend { background: var(--lime); }
+    .tag.tool { background: var(--orange); color: #fff; }
+    .tag.soft { background: var(--pink); }
+
+    /* Experience / Projects */
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .item {
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 14px 16px;
+      background: #fff;
+    }
+
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .item-head h3 {
+      font-size: 1.1rem;
+    }
+
+    .meta {
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      padding: 2px 8px;
+      align-self: start;
+    }
+
+    .item p {
+      color: #222;
+    }
+
+    .item ul {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+
+    .item li + li {
+      margin-top: 4px;
+    }
+
+    .projects .item:nth-child(odd) {
+      background: var(--lime);
+    }
+
+    .projects .item:nth-child(even) {
+      background: var(--cyan);
+    }
+
+    .edu {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .edu h2 {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .edu li {
+      border: 2px solid #fff;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    footer {
+      text-align: center;
+      font-weight: 700;
+      padding: 8px;
+    }
+
+    .stamp {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 72px;
+      height: 72px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-align: center;
+      line-height: 1.1;
+      background: var(--yellow);
+      transform: rotate(12deg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 760px) {
+      .hero,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .stamp {
+        position: static;
+        margin-bottom: 12px;
+        transform: rotate(-6deg);
+      }
+
+      .hero-side {
+        order: -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- Hero：品牌名主导首屏 -->
+    <header class="block hero" id="top">
+      <div>
+        <div class="stamp">OPEN<br />TO WORK</div>
+        <p class="hero-badge">Full-Stack Engineer</p>
+        <h1 class="brand">谦谦</h1>
+        <p class="tagline">把想法做成可用产品：从前端交互到后端服务，一条链路交付。</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:qianqian.dev@example.com">联系我</a>
+          <a class="btn btn-alt" href="#projects">看项目</a>
+        </div>
+      </div>
+      <aside class="hero-side" aria-label="关键亮点">
+        <div class="stat">5+ 年<span>全栈开发经验</span></div>
+        <div class="stat">12+ 个<span>线上产品 / 模块交付</span></div>
+        <div class="stat">React · Node · Cloud<span>技术栈主场</span></div>
+      </aside>
+    </header>
+
+    <section class="grid-2">
+      <article class="block about">
+        <h2>关于我</h2>
+        <p>
+          我是<strong>谦谦</strong>，一名全栈工程师。擅长把模糊需求拆成可落地的技术方案，
+          用清晰的接口、稳健的数据和干脆的 UI 把产品推上线。关注性能、可维护性与协作效率，
+          喜欢用简单架构解决复杂问题。
+        </p>
+      </article>
+
+      <aside class="block contact">
+        <h2>联系方式</h2>
+        <ul>
+          <li>邮箱：<a href="mailto:qianqian.dev@example.com">qianqian.dev@example.com</a></li>
+          <li>GitHub：<a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com/qianqian</a></li>
+          <li>地点：中国 · 远程 / 混合办公</li>
+          <li>语言：中文 / English</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="block skills">
+      <h2>技能栈</h2>
+      <div class="skill-tags" id="skill-tags">
+        <span class="tag frontend">TypeScript</span>
+        <span class="tag frontend">React</span>
+        <span class="tag frontend">Next.js</span>
+        <span class="tag frontend">Vue</span>
+        <span class="tag frontend">CSS / Tailwind</span>
+        <span class="tag backend">Node.js</span>
+        <span class="tag backend">NestJS</span>
+        <span class="tag backend">Python</span>
+        <span class="tag backend">PostgreSQL</span>
+        <span class="tag backend">Redis</span>
+        <span class="tag tool">Docker</span>
+        <span class="tag tool">AWS / 云原生</span>
+        <span class="tag tool">CI/CD</span>
+        <span class="tag soft">系统设计</span>
+        <span class="tag soft">Code Review</span>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>工作经历</h2>
+      <div class="timeline">
+        <article class="item">
+          <div class="item-head">
+            <h3>高级全栈工程师 · NovaLab</h3>
+            <span class="meta">2023 — 至今</span>
+          </div>
+          <p>负责 B 端 SaaS 核心模块从需求到上线的端到端交付，带领前后端协作落地可观测与发布流程。</p>
+          <ul>
+            <li>重构订单与权限系统，接口延迟 P95 降低约 40%</li>
+            <li>搭建组件库与设计令牌，UI 交付周期缩短约 30%</li>
+            <li>推动 Feature Flag + 灰度发布，线上回滚次数显著下降</li>
+          </ul>
+        </article>
+        <article class="item">
+          <div class="item-head">
+            <h3>全栈工程师 · PixelForge</h3>
+            <span class="meta">2020 — 2023</span>
+          </div>
+          <p>参与内容创作平台建设，覆盖用户侧前端、Node 服务与数据管道。</p>
+          <ul>
+            <li>实现实时协作编辑原型，支撑高峰期并发会话</li>
+            <li>设计 REST / WebSocket 混合接口，统一鉴权与限流策略</li>
+            <li>落地自动化测试与 Docker 化部署，发布更稳定</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block projects" id="projects">
+      <h2>精选项目</h2>
+      <div class="timeline">
+        <article class="item">
+          <div class="item-head">
+            <h3>PulseBoard · 实时运营看板</h3>
+            <span class="meta">React · NestJS · Redis</span>
+          </div>
+          <p>多租户实时指标看板，支持自定义图表、告警规则与角色权限，服务内部运营与客户成功团队。</p>
+        </article>
+        <article class="item">
+          <div class="item-head">
+            <h3>Shipkit · 发布工作流平台</h3>
+            <span class="meta">Next.js · PostgreSQL · CI</span>
+          </div>
+          <p>把构建、审批、灰度、回滚串成一条可见流水线，减少跨团队沟通成本与发布事故。</p>
+        </article>
+        <article class="item">
+          <div class="item-head">
+            <h3>Forma · 低代码表单引擎</h3>
+            <span class="meta">TypeScript · Node · JSON Schema</span>
+          </div>
+          <p>可视化拖拽生成复杂表单与校验逻辑，支持版本管理与多端渲染，缩短业务配置周期。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block edu">
+      <h2>教育背景</h2>
+      <ul>
+        <li>
+          <strong>计算机科学与技术 · 学士</strong><br />
+          某重点理工大学 · 2016 — 2020
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2026 谦谦 · Built with HTML + Neobrutalism</p>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * 为技能标签添加轻微错位动画，增强 neobrutalism 的手作感。
+     * 在减少动态偏好开启时跳过动画。
+     */
+    function staggerSkillTags() {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
+
+      const tags = document.querySelectorAll("#skill-tags .tag");
+      tags.forEach((tag, index) => {
+        tag.style.transition = "transform 0.2s ease";
+        tag.addEventListener("mouseenter", () => {
+          const tilt = index % 2 === 0 ? "-2deg" : "2deg";
+          tag.style.transform = `translate(-2px, -2px) rotate(${tilt})`;
+        });
+        tag.addEventListener("mouseleave", () => {
+          tag.style.transform = "none";
+        });
+      });
+    }
+
+    /**
+     * 平滑滚动到页面内锚点，避免默认跳转过于生硬。
+     * @param {MouseEvent} event - 点击事件
+     */
+    function handleSmoothScroll(event) {
+      const link = event.currentTarget;
+      const hash = link.getAttribute("href");
+      if (!hash || !hash.startsWith("#")) return;
+
+      const target = document.querySelector(hash);
+      if (!target) return;
+
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /**
+     * 初始化页面交互：技能标签悬停与锚点平滑滚动。
+     */
+    function initResumeInteractions() {
+      staggerSkillTags();
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", handleSmoothScroll);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", initResumeInteractions);
+  </script>
+</body>
+</html>
